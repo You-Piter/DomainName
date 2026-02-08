@@ -1,0 +1,26 @@
+name: Generate Domain
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Generate random domain
+        run: |
+          DOMAIN="site-$(date +%s | sha256sum | head -c 6).dev"
+          echo "Generated domain: $DOMAIN"
+          echo "$DOMAIN" > domain.txt
+
+      - name: Upload domain file
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-domain
+          path: domain.txt
